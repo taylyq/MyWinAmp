@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: https://www.soundhelix.com; connect-src 'self' https://www.soundhelix.com;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winamp - Mac Edition</title>
+  <!-- Modern clean font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- macOS Desktop Area -->
+  <div id="desktop">
+    
+    <!-- Top macOS Menu Bar -->
+    <header id="menu-bar">
+      <div class="menu-left">
+        <!-- Apple Icon -->
+        <span class="apple-logo" id="about-trigger"></span>
+        
+        <!-- Winamp Menu -->
+        <div class="menu-item dropdown">
+          <span class="menu-title">Winamp</span>
+          <div class="dropdown-content">
+            <a href="#" id="menu-about">About Winamp Mac...</a>
+            <hr>
+            <a href="#" id="menu-reset-windows">Reset Window Layout</a>
+            <hr>
+            <a href="#" id="menu-close-app">Quit Winamp</a>
+          </div>
+        </div>
+
+        <!-- Skins Menu -->
+        <div class="menu-item dropdown">
+          <span class="menu-title">Skins</span>
+          <div class="dropdown-content" id="skins-dropdown">
+            <a href="#" data-skin="macos-dark" class="active"> macOS Dark (Default)</a>
+            <a href="#" data-skin="macos-light"> macOS Light</a>
+            <a href="#" data-skin="classic">Winamp Classic Retro</a>
+            <a href="#" data-skin="cyberpunk">Cyberpunk Neon</a>
+            <a href="#" data-skin="aqua">Classic Aqua (Mac OS X)</a>
+            <a href="#" data-skin="nordic">Nordic Frost</a>
+            <a href="#" data-skin="dracula">Dracula Hacker</a>
+            <a href="#" data-skin="solarized">Solarized Light</a>
+            <a href="#" data-skin="synthwave">80s Synthwave</a>
+            <a href="#" data-skin="forest">Forest Moss</a>
+            <a href="#" data-skin="graphite">Graphite Sleek</a>
+            <a href="#" data-skin="midnight">Midnight Royal</a>
+            <a href="#" data-skin="lava">Hot Lava</a>
+            <a href="#" data-skin="monochrome">Monochrome Slate</a>
+            <a href="#" data-skin="pokemon">Gotta Catch 'Em All (Pokémon)</a>
+            <a href="#" data-skin="sweeney">Sydney Sweeney Chic</a>
+          </div>
+        </div>
+
+        <!-- Windows Menu -->
+        <div class="menu-item dropdown">
+          <span class="menu-title">Windows</span>
+          <div class="dropdown-content" id="windows-dropdown">
+            <a href="#" data-window="player-window" class="active">✓ Main Player</a>
+            <a href="#" data-window="eq-window" class="active">✓ Equalizer</a>
+            <a href="#" data-window="playlist-window" class="active">✓ Playlist Editor</a>
+          </div>
+        </div>
+        
+        <!-- Quick Load Synth Jam -->
+        <div class="menu-item">
+          <span class="menu-title highlight-synth" id="synth-trigger">Launch Synth Jam</span>
+        </div>
+      </div>
+      
+      <!-- Top Menu Right (System Clock & Controls) -->
+      <div class="menu-right">
+        <span class="status-icon" title="Local audio file support enabled">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+          </svg>
+        </span>
+        <span id="system-time">14:04</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace where windows float -->
+    <main id="workspace">
+
+      <!-- ================= MAIN PLAYER WINDOW ================= -->
+      <section id="player-window" class="window active-window" style="top: 80px; left: 95px;">
+        <div class="window-header">
+          <div class="mac-buttons">
+            <button class="mac-btn close" title="Close" aria-label="Close window"></button>
+            <button class="mac-btn minimize" title="Minimize" aria-label="Minimize window"></button>
+            <button class="mac-btn expand" title="Expand" aria-label="Expand window"></button>
+          </div>
+          <div class="window-title">Winamp - Player</div>
+          <div class="window-drag-handle"></div>
+        </div>
+        
+        <div class="window-body">
+          <!-- Display Area -->
+          <div class="display-panel">
+            <div class="display-top">
+              <div class="display-track-info">
+                <div class="track-scroller">
+                  <div class="track-title" id="song-title">Welcome to Winamp Mac - Preloaded Playlist</div>
+                </div>
+              </div>
+              <div class="display-time">
+                <span class="time-mode" id="time-mode-toggle" title="Click to toggle elapsed/remaining time">ELAPSED</span>
+                <span class="time-counter" id="time-display">00:00</span>
+              </div>
+            </div>
+
+            <!-- Visualization Canvas -->
+            <div class="visualizer-container">
+              <canvas id="visualizer-canvas" width="310" height="42"></canvas>
+              <!-- Mini display badges -->
+              <div class="display-badges">
+                <span class="badge active" id="badge-mono">MONO</span>
+                <span class="badge active" id="badge-stereo">STEREO</span>
+                <span class="badge" id="badge-kbps">320kbps</span>
+                <span class="badge" id="badge-khz">44.1kHz</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Song progress bar / Seek slider -->
+          <div class="slider-container seek-slider-container">
+            <span class="slider-label">SEEK</span>
+            <input type="range" id="seek-slider" min="0" max="100" value="0" step="0.1" class="winamp-slider seek-slider">
+          </div>
+
+          <!-- Controls Section (Volume, Balance, EQ, PL buttons) -->
+          <div class="controls-row">
+            <div class="slider-container volume-container">
+              <span class="slider-label">VOL</span>
+              <input type="range" id="volume-slider" min="0" max="1" value="0.7" step="0.01" class="winamp-slider volume-slider">
+            </div>
+
+            <div class="slider-container balance-container">
+              <span class="slider-label">BAL</span>
+              <input type="range" id="balance-slider" min="-1" max="1" value="0" step="0.1" class="winamp-slider balance-slider">
+            </div>
+
+            <div class="toggle-buttons">
+              <button class="toggle-btn" id="btn-eq-toggle" title="Toggle Equalizer Window">EQ</button>
+              <button class="toggle-btn" id="btn-pl-toggle" title="Toggle Playlist Window">PL</button>
+            </div>
+          </div>
+
+          <!-- Playback controls -->
+          <div class="playback-controls">
+            <button class="control-btn" id="btn-prev" title="Previous Track">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6L18 18V6z"/></svg>
+            </button>
+            <button class="control-btn" id="btn-play" title="Play">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="control-btn" id="btn-pause" title="Pause">
+              <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button class="control-btn" id="btn-stop" title="Stop">
+              <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+            </button>
+            <button class="control-btn" id="btn-next" title="Next Track">
+              <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zm9-12v12h2V6z"/></svg>
+            </button>
+            <button class="control-btn" id="btn-eject" title="Eject (Load local files)">
+              <svg viewBox="0 0 24 24"><path d="M12 5L4 13h16l-8-8zM4 17h16v2H4z"/></svg>
+            </button>
+          </div>
+
+          <!-- Shuffle / Repeat indicators -->
+          <div class="options-row">
+            <div class="option-toggle" id="toggle-shuffle" title="Shuffle Playlist">
+              <span class="indicator-dot"></span>
+              <span class="option-label">SHUFFLE</span>
+            </div>
+            <div class="option-toggle" id="toggle-repeat" title="Repeat Mode">
+              <span class="indicator-dot"></span>
+              <span class="option-label">REPEAT</span>
+            </div>
+            <!-- Dynamic Vis Style Swapper -->
+            <div class="visualizer-selector" id="vis-style-selector" title="Switch visualizer rendering style">
+              <span class="vis-indicator">VIS:</span>
+              <span class="vis-style-name" id="vis-style-label">SPECTRUM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EQUALIZER WINDOW ================= -->
+      <section id="eq-window" class="window active-window" style="top: 340px; left: 95px;">
+        <div class="window-header">
+          <div class="mac-buttons">
+            <button class="mac-btn close" title="Close" aria-label="Close window"></button>
+            <button class="mac-btn minimize" title="Minimize" aria-label="Minimize window"></button>
+            <button class="mac-btn expand" title="Expand" aria-label="Expand window"></button>
+          </div>
+          <div class="window-title">Winamp - Equalizer</div>
+          <div class="window-drag-handle"></div>
+        </div>
+
+        <div class="window-body">
+          <div class="eq-controls-top">
+            <div class="eq-switches">
+              <button class="eq-toggle-btn active" id="btn-eq-on">ON</button>
+              <button class="eq-toggle-btn" id="btn-eq-auto">AUTO</button>
+            </div>
+            <div class="eq-presets-container">
+              <span class="presets-label">PRESETS:</span>
+              <select id="eq-presets-select" class="presets-dropdown">
+                <option value="flat">Flat / Custom</option>
+                <option value="classical">Classical</option>
+                <option value="club">Club</option>
+                <option value="dance">Dance</option>
+                <option value="full-bass">Full Bass</option>
+                <option value="laptop">Laptop Speakers</option>
+                <option value="party">Party</option>
+                <option value="pop">Pop</option>
+                <option value="rock">Rock</option>
+                <option value="soft">Soft</option>
+                <option value="techno">Techno</option>
+                <option value="vocal">Vocal Clearness</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- EQ Sliders Row -->
+          <div class="eq-sliders-row">
+            <!-- Preamp -->
+            <div class="eq-slider-container preamp">
+              <span class="eq-slider-db" id="preamp-db">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" id="slider-preamp" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider">
+              </div>
+              <span class="eq-slider-hz">PREAMP</span>
+            </div>
+            
+            <div class="eq-divider"></div>
+
+            <!-- 10 Bands -->
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-0">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="0" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">60Hz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-1">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="1" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">170Hz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-2">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="2" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">310Hz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-3">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="3" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">600Hz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-4">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="4" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">1kHz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-5">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="5" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">3kHz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-6">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="6" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">6kHz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-7">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="7" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">12kHz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-8">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="8" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">14kHz</span>
+            </div>
+
+            <div class="eq-slider-container">
+              <span class="eq-slider-db" id="eq-db-9">0dB</span>
+              <div class="eq-slider-wrapper">
+                <input type="range" data-band="9" min="-12" max="12" value="0" step="0.5" orient="vertical" class="eq-slider band-slider">
+              </div>
+              <span class="eq-slider-hz">16kHz</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PLAYLIST EDITOR WINDOW ================= -->
+      <section id="playlist-window" class="window active-window" style="top: 80px; left: 435px;">
+        <div class="window-header">
+          <div class="mac-buttons">
+            <button class="mac-btn close" title="Close" aria-label="Close window"></button>
+            <button class="mac-btn minimize" title="Minimize" aria-label="Minimize window"></button>
+            <button class="mac-btn expand" title="Expand" aria-label="Expand window"></button>
+          </div>
+          <div class="window-title">Winamp - Playlist Editor</div>
+          <div class="window-drag-handle"></div>
+        </div>
+
+        <div class="window-body">
+          
+          <!-- Playlist Search Bar -->
+          <div class="playlist-search-container">
+            <input type="text" id="playlist-search" placeholder="Search playlist..." class="playlist-search-input">
+            <span class="search-clear" id="btn-clear-search">&times;</span>
+          </div>
+
+          <!-- Playlist Items Container -->
+          <div class="playlist-list-container scrollable-area">
+            <ul id="playlist-items" class="playlist-items-list">
+              <!-- Loaded dynamically via JS -->
+            </ul>
+          </div>
+
+          <!-- Playlist Editor Footer / Action Buttons -->
+          <div class="playlist-footer">
+            <div class="playlist-actions-left">
+              <button class="playlist-action-btn" id="btn-add-files" title="Add Audio Files">ADD</button>
+              <button class="playlist-action-btn" id="btn-remove-files" title="Remove Selected Track">REMOVE</button>
+              <button class="playlist-action-btn" id="btn-clear-playlist" title="Clear All Tracks">CLEAR</button>
+              <button class="playlist-action-btn" id="btn-shuffle-playlist" title="Randomize Playlist">SHUFFLE</button>
+            </div>
+            <div class="playlist-actions-right">
+              <span id="playlist-duration">0 tracks [00:00]</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Hidden native file input for imports -->
+    <input type="file" id="file-input-elements" multiple accept="audio/*" style="display: none;">
+
+    <!-- About Modals / Dialog (Native HTML5 Dialog) -->
+    <dialog id="about-dialog" class="mac-dialog">
+      <div class="dialog-header">
+        <span class="dialog-title">About Winamp Mac Edition</span>
+        <button id="close-about-dialog" class="dialog-close-btn">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-icon-container">
+          <div class="winamp-app-icon">
+            <div class="lightning-bolt">⚡</div>
+          </div>
+        </div>
+        <h3>Winamp <span>Mac Edition</span> v2.0</h3>
+        <p>A modernized, premium web-based replica of the legendary audio player, fully custom-themed for macOS.</p>
+        <div class="features-list-box">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>🎛️ 10-Band Equalizer with Web Audio API peaking filters</li>
+            <li>🎚️ Stereo balance slider & volume preamp</li>
+            <li>🎨 Fluid dynamic skins (macOS Dark, macOS Light, Cyberpunk, Classic)</li>
+            <li>📐 Desktop window manager with magnetic borders (drag & snap)</li>
+            <li>📊 Multiple visualizers (Oscilloscope, Peak Bars, Particle Orbit, Neon Wave)</li>
+            <li>🎸 Procedural Web Synthesizer fallback mode ("Synth Jam")</li>
+            <li>📁 Drag & Drop your own MP3/WAV files directly into the list</li>
+          </ul>
+        </div>
+        <p class="credits-text">Created for the ultimate listening nostalgia on macOS. Web Audio API Engine & WebMCP components loaded successfully.</p>
+        <button id="btn-about-close" class="dialog-ok-btn">OK</button>
+      </div>
+    <!-- Mobile Bottom Navigation Tab Bar -->
+    <nav id="mobile-tab-bar">
+      <button class="mobile-tab-btn active" data-window="player-window">
+        <svg class="tab-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        <span>Player</span>
+      </button>
+      <button class="mobile-tab-btn" data-window="eq-window">
+        <svg class="tab-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M19 17h-2V9h2v8zm-4 0h-2V5h2v12zm-4 0H9v-6h2v6zm-4 0H3v-4h2v4z"/></svg>
+        <span>Equalizer</span>
+      </button>
+      <button class="mobile-tab-btn" data-window="playlist-window">
+        <svg class="tab-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+        <span>Playlist</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Audio Player Core Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

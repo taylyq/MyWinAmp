@@ -1,0 +1,1911 @@
+/* ==========================================================================
+   Winamp Mac Edition - Core Styling & Skin Engine
+   ========================================================================== */
+
+/* Global Reset & Base Variables */
+:root {
+  /* Default Theme: macOS Dark */
+  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Share Tech Mono', 'Courier New', Courier, monospace;
+  
+  --desktop-bg: linear-gradient(135deg, #1e0b36 0%, #3d1b5c 35%, #6a2c70 70%, #b83b5e 100%);
+  --menu-bg: rgba(30, 30, 30, 0.6);
+  --menu-border: rgba(255, 255, 255, 0.1);
+  --menu-color: #f5f5f7;
+  
+  /* Window defaults (macOS Dark) */
+  --win-bg: rgba(28, 28, 30, 0.65);
+  --win-border: rgba(255, 255, 255, 0.12);
+  --win-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.1);
+  --win-title-color: #e5e5ea;
+  --win-body-bg: rgba(18, 18, 18, 0.4);
+  
+  /* Display panel (macOS Dark) */
+  --display-bg: rgba(0, 0, 0, 0.6);
+  --display-border: rgba(255, 255, 255, 0.08);
+  --display-text: #34c759;
+  --display-text-dim: rgba(52, 199, 89, 0.3);
+  
+  /* Control element colors */
+  --accent: #007aff;
+  --accent-glow: rgba(0, 122, 255, 0.4);
+  --btn-bg: rgba(255, 255, 255, 0.1);
+  --btn-hover: rgba(255, 255, 255, 0.2);
+  --btn-active: rgba(255, 255, 255, 0.3);
+  --text-main: #f5f5f7;
+  --text-secondary: #aeaeae;
+  
+  --slider-track: rgba(255, 255, 255, 0.15);
+  --slider-thumb: #ffffff;
+  --slider-thumb-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  
+  --window-blur: 25px;
+}
+
+/* ==========================================================================
+   Skin Definitions (Overrides)
+   ========================================================================== */
+
+/* 1. macOS Light Skin */
+#desktop.skin-macos-light {
+  --menu-bg: rgba(255, 255, 255, 0.6);
+  --menu-border: rgba(0, 0, 0, 0.1);
+  --menu-color: #1d1d1f;
+  
+  --win-bg: rgba(245, 245, 247, 0.65);
+  --win-border: rgba(0, 0, 0, 0.1);
+  --win-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --win-title-color: #1d1d1f;
+  --win-body-bg: rgba(255, 255, 255, 0.35);
+  
+  --display-bg: rgba(255, 255, 255, 0.8);
+  --display-border: rgba(0, 0, 0, 0.08);
+  --display-text: #ff453a;
+  --display-text-dim: rgba(255, 69, 58, 0.2);
+  
+  --accent: #ff9500;
+  --accent-glow: rgba(255, 149, 0, 0.4);
+  --btn-bg: rgba(0, 0, 0, 0.06);
+  --btn-hover: rgba(0, 0, 0, 0.1);
+  --btn-active: rgba(0, 0, 0, 0.16);
+  --text-main: #1d1d1f;
+  --text-secondary: #6e6e73;
+  
+  --slider-track: rgba(0, 0, 0, 0.1);
+  --slider-thumb: #1d1d1f;
+  --slider-thumb-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* 2. Winamp Classic (Retro Skin) */
+#desktop.skin-classic {
+  --desktop-bg: #2d4059;
+  --menu-bg: #1c1c1f;
+  --menu-border: #000000;
+  --menu-color: #00ff00;
+  
+  --win-bg: #28292c;
+  --win-border: #3a3b3e;
+  --win-shadow: 5px 5px 15px rgba(0,0,0,0.7);
+  --win-title-color: #ffffff;
+  --win-body-bg: #1d1f21;
+  
+  --display-bg: #000000;
+  --display-border: #28292c;
+  --display-text: #00ff00;
+  --display-text-dim: #003300;
+  
+  --accent: #ff9f00;
+  --accent-glow: rgba(255, 159, 0, 0.4);
+  --btn-bg: #3d3e42;
+  --btn-hover: #4e5055;
+  --btn-active: #222325;
+  --text-main: #dfdfdf;
+  --text-secondary: #8a8e95;
+  
+  --slider-track: #151515;
+  --slider-thumb: #00e1ff;
+  --slider-thumb-shadow: none;
+  
+  --window-blur: 0px;
+}
+
+/* 3. Cyberpunk Neon Skin */
+#desktop.skin-cyberpunk {
+  --desktop-bg: #03030c;
+  --menu-bg: rgba(5, 5, 10, 0.95);
+  --menu-border: #ff007f;
+  --menu-color: #00f0ff;
+  
+  --win-bg: rgba(10, 10, 20, 0.95);
+  --win-border: #00f0ff;
+  --win-shadow: 0 0 15px rgba(0, 240, 255, 0.3), 0 0 3px rgba(255, 0, 127, 0.5);
+  --win-title-color: #00f0ff;
+  --win-body-bg: rgba(5, 5, 10, 0.9);
+  
+  --display-bg: #000000;
+  --display-border: #ff007f;
+  --display-text: #ff007f;
+  --display-text-dim: rgba(255, 0, 127, 0.15);
+  
+  --accent: #ff007f;
+  --accent-glow: rgba(255, 0, 127, 0.6);
+  --btn-bg: rgba(0, 240, 255, 0.1);
+  --btn-hover: rgba(0, 240, 255, 0.2);
+  --btn-active: rgba(255, 0, 127, 0.3);
+  --text-main: #00f0ff;
+  --text-secondary: rgba(0, 240, 255, 0.6);
+  
+  --slider-track: #110c22;
+  --slider-thumb: #ff007f;
+  --slider-thumb-shadow: 0 0 8px #ff007f;
+  
+  --window-blur: 0px;
+}
+
+/* 4. Classic Aqua (Mac OS X) */
+#desktop.skin-aqua {
+  --desktop-bg: linear-gradient(135deg, #aed4ff 0%, #5ba8ff 100%);
+  --menu-bg: rgba(220, 225, 235, 0.75);
+  --menu-border: rgba(0, 0, 0, 0.15);
+  --menu-color: #1a1a1a;
+  
+  --win-bg: rgba(240, 242, 245, 0.85);
+  --win-border: rgba(0, 0, 0, 0.15);
+  --win-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  --win-title-color: #333333;
+  --win-body-bg: rgba(255, 255, 255, 0.45);
+  
+  --display-bg: rgba(255, 255, 255, 0.9);
+  --display-border: rgba(0, 0, 0, 0.1);
+  --display-text: #0066cc;
+  --display-text-dim: rgba(0, 102, 204, 0.2);
+  
+  --accent: #0080ff;
+  --accent-glow: rgba(0, 128, 255, 0.35);
+  --btn-bg: rgba(0, 0, 0, 0.05);
+  --btn-hover: rgba(0, 0, 0, 0.09);
+  --btn-active: rgba(0, 0, 0, 0.15);
+  --text-main: #222222;
+  --text-secondary: #555555;
+  
+  --slider-track: rgba(0, 0, 0, 0.08);
+  --slider-thumb: #0080ff;
+  --slider-thumb-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  --window-blur: 20px;
+}
+
+/* 5. Nordic Frost */
+#desktop.skin-nordic {
+  --desktop-bg: linear-gradient(135deg, #e5e9f0 0%, #d8dee9 100%);
+  --menu-bg: rgba(236, 239, 244, 0.8);
+  --menu-border: rgba(76, 86, 106, 0.15);
+  --menu-color: #2e3440;
+  
+  --win-bg: rgba(242, 244, 248, 0.75);
+  --win-border: rgba(129, 161, 193, 0.3);
+  --win-shadow: 0 10px 30px rgba(76, 86, 106, 0.12);
+  --win-title-color: #4c566a;
+  --win-body-bg: rgba(255, 255, 255, 0.25);
+  
+  --display-bg: rgba(255, 255, 255, 0.7);
+  --display-border: rgba(129, 161, 193, 0.2);
+  --display-text: #5e81ac;
+  --display-text-dim: rgba(94, 129, 172, 0.2);
+  
+  --accent: #88c0d0;
+  --accent-glow: rgba(136, 192, 208, 0.4);
+  --btn-bg: rgba(76, 86, 106, 0.06);
+  --btn-hover: rgba(76, 86, 106, 0.12);
+  --btn-active: rgba(76, 86, 106, 0.18);
+  --text-main: #2e3440;
+  --text-secondary: #4c566a;
+  
+  --slider-track: rgba(76, 86, 106, 0.1);
+  --slider-thumb: #81a1c1;
+  --slider-thumb-shadow: none;
+  --window-blur: 20px;
+}
+
+/* 6. Dracula Hacker */
+#desktop.skin-dracula {
+  --desktop-bg: #1e1f29;
+  --menu-bg: rgba(30, 31, 41, 0.9);
+  --menu-border: #6272a4;
+  --menu-color: #50fa7b;
+  
+  --win-bg: rgba(40, 42, 54, 0.92);
+  --win-border: #6272a4;
+  --win-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  --win-title-color: #f8f8f2;
+  --win-body-bg: rgba(30, 31, 41, 0.55);
+  
+  --display-bg: #1e1f29;
+  --display-border: rgba(98, 114, 164, 0.3);
+  --display-text: #50fa7b;
+  --display-text-dim: rgba(80, 250, 123, 0.15);
+  
+  --accent: #ff79c6;
+  --accent-glow: rgba(255, 121, 198, 0.4);
+  --btn-bg: rgba(248, 248, 242, 0.08);
+  --btn-hover: rgba(248, 248, 242, 0.15);
+  --btn-active: rgba(255, 121, 198, 0.25);
+  --text-main: #f8f8f2;
+  --text-secondary: #6272a4;
+  
+  --slider-track: #1e1f29;
+  --slider-thumb: #50fa7b;
+  --slider-thumb-shadow: 0 0 5px #50fa7b;
+  --window-blur: 0px;
+}
+
+/* 7. Solarized Light */
+#desktop.skin-solarized {
+  --desktop-bg: #eee8d5;
+  --menu-bg: rgba(238, 232, 213, 0.85);
+  --menu-border: rgba(147, 161, 161, 0.3);
+  --menu-color: #586e75;
+  
+  --win-bg: rgba(253, 246, 227, 0.9);
+  --win-border: rgba(147, 161, 161, 0.4);
+  --win-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --win-title-color: #586e75;
+  --win-body-bg: rgba(238, 232, 213, 0.4);
+  
+  --display-bg: #eee8d5;
+  --display-border: rgba(147, 161, 161, 0.2);
+  --display-text: #859900;
+  --display-text-dim: rgba(133, 153, 0, 0.2);
+  
+  --accent: #b58900;
+  --accent-glow: rgba(181, 137, 0, 0.3);
+  --btn-bg: rgba(101, 123, 131, 0.07);
+  --btn-hover: rgba(101, 123, 131, 0.15);
+  --btn-active: rgba(101, 123, 131, 0.25);
+  --text-main: #586e75;
+  --text-secondary: #93a1a1;
+  
+  --slider-track: rgba(101, 123, 131, 0.15);
+  --slider-thumb: #b58900;
+  --slider-thumb-shadow: none;
+  --window-blur: 15px;
+}
+
+/* 8. 80s Synthwave */
+#desktop.skin-synthwave {
+  --desktop-bg: linear-gradient(180deg, #2b0938 0%, #0c0211 100%);
+  --menu-bg: rgba(20, 10, 35, 0.9);
+  --menu-border: #ff007f;
+  --menu-color: #00f0ff;
+  
+  --win-bg: rgba(25, 12, 40, 0.93);
+  --win-border: #ff007f;
+  --win-shadow: 0 0 15px rgba(255, 0, 127, 0.35);
+  --win-title-color: #00f0ff;
+  --win-body-bg: rgba(12, 4, 20, 0.7);
+  
+  --display-bg: #000000;
+  --display-border: #ff007f;
+  --display-text: #ff9f00;
+  --display-text-dim: rgba(255, 159, 0, 0.15);
+  
+  --accent: #ff007f;
+  --accent-glow: rgba(255, 0, 127, 0.5);
+  --btn-bg: rgba(0, 240, 255, 0.08);
+  --btn-hover: rgba(0, 240, 255, 0.18);
+  --btn-active: rgba(255, 0, 127, 0.25);
+  --text-main: #00f0ff;
+  --text-secondary: rgba(0, 240, 255, 0.5);
+  
+  --slider-track: #0c0211;
+  --slider-thumb: #ff007f;
+  --slider-thumb-shadow: 0 0 5px #ff007f;
+  --window-blur: 0px;
+}
+
+/* 9. Forest Moss */
+#desktop.skin-forest {
+  --desktop-bg: linear-gradient(135deg, #132219 0%, #070c09 100%);
+  --menu-bg: rgba(15, 25, 20, 0.9);
+  --menu-border: #5a7c64;
+  --menu-color: #cda45e;
+  
+  --win-bg: rgba(28, 38, 32, 0.95);
+  --win-border: #5a7c64;
+  --win-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --win-title-color: #dfdfd0;
+  --win-body-bg: rgba(15, 25, 20, 0.65);
+  
+  --display-bg: #0d1410;
+  --display-border: rgba(90, 124, 100, 0.3);
+  --display-text: #98fb98;
+  --display-text-dim: rgba(152, 251, 152, 0.15);
+  
+  --accent: #cda45e;
+  --accent-glow: rgba(205, 164, 94, 0.35);
+  --btn-bg: rgba(90, 124, 100, 0.1);
+  --btn-hover: rgba(90, 124, 100, 0.2);
+  --btn-active: rgba(205, 164, 94, 0.25);
+  --text-main: #dfdfd0;
+  --text-secondary: #5a7c64;
+  
+  --slider-track: #0d1410;
+  --slider-thumb: #cda45e;
+  --slider-thumb-shadow: none;
+  --window-blur: 0px;
+}
+
+/* 10. Graphite Sleek */
+#desktop.skin-graphite {
+  --desktop-bg: linear-gradient(135deg, #202023 0%, #111112 100%);
+  --menu-bg: rgba(30, 30, 32, 0.9);
+  --menu-border: #4a4a4f;
+  --menu-color: #e0e0e0;
+  
+  --win-bg: rgba(38, 38, 41, 0.95);
+  --win-border: #4a4a4f;
+  --win-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
+  --win-title-color: #ffffff;
+  --win-body-bg: rgba(20, 20, 22, 0.6);
+  
+  --display-bg: #141416;
+  --display-border: #333336;
+  --display-text: #aeaeae;
+  --display-text-dim: rgba(174, 174, 174, 0.2);
+  
+  --accent: #ff9500;
+  --accent-glow: rgba(255, 149, 0, 0.4);
+  --btn-bg: rgba(255, 255, 255, 0.05);
+  --btn-hover: rgba(255, 255, 255, 0.1);
+  --btn-active: rgba(255, 149, 0, 0.25);
+  --text-main: #ffffff;
+  --text-secondary: #88888e;
+  
+  --slider-track: #141416;
+  --slider-thumb: #ff9500;
+  --slider-thumb-shadow: none;
+  --window-blur: 0px;
+}
+
+/* 11. Midnight Royal */
+#desktop.skin-midnight {
+  --desktop-bg: linear-gradient(135deg, #091122 0%, #03060c 100%);
+  --menu-bg: rgba(12, 18, 36, 0.9);
+  --menu-border: #3a5080;
+  --menu-color: #e0aa3e;
+  
+  --win-bg: rgba(16, 24, 48, 0.95);
+  --win-border: #3a5080;
+  --win-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+  --win-title-color: #ffffff;
+  --win-body-bg: rgba(8, 12, 26, 0.65);
+  
+  --display-bg: #0a0e1c;
+  --display-border: rgba(58, 80, 128, 0.3);
+  --display-text: #e0aa3e;
+  --display-text-dim: rgba(224, 170, 62, 0.15);
+  
+  --accent: #e0aa3e;
+  --accent-glow: rgba(224, 170, 62, 0.35);
+  --btn-bg: rgba(58, 80, 128, 0.12);
+  --btn-hover: rgba(58, 80, 128, 0.22);
+  --btn-active: rgba(224, 170, 62, 0.25);
+  --text-main: #ffffff;
+  --text-secondary: #3a5080;
+  
+  --slider-track: #0a0e1c;
+  --slider-thumb: #e0aa3e;
+  --slider-thumb-shadow: none;
+  --window-blur: 0px;
+}
+
+/* 12. Hot Lava */
+#desktop.skin-lava {
+  --desktop-bg: linear-gradient(135deg, #1a0808 0%, #080202 100%);
+  --menu-bg: rgba(25, 10, 10, 0.9);
+  --menu-border: #ff3300;
+  --menu-color: #ff9900;
+  
+  --win-bg: rgba(32, 16, 16, 0.96);
+  --win-border: #ff3300;
+  --win-shadow: 0 0 15px rgba(255, 51, 0, 0.4);
+  --win-title-color: #ffaa66;
+  --win-body-bg: rgba(16, 6, 6, 0.7);
+  
+  --display-bg: #100505;
+  --display-border: #ff3300;
+  --display-text: #ff3300;
+  --display-text-dim: rgba(255, 51, 0, 0.15);
+  
+  --accent: #ff6600;
+  --accent-glow: rgba(255, 102, 0, 0.5);
+  --btn-bg: rgba(255, 51, 0, 0.08);
+  --btn-hover: rgba(255, 51, 0, 0.18);
+  --btn-active: rgba(255, 102, 0, 0.25);
+  --text-main: #ffaa66;
+  --text-secondary: #ff3300;
+  
+  --slider-track: #100505;
+  --slider-thumb: #ff3300;
+  --slider-thumb-shadow: 0 0 5px #ff3300;
+  --window-blur: 0px;
+}
+
+/* 13. Monochrome Slate */
+#desktop.skin-monochrome {
+  --desktop-bg: #111111;
+  --menu-bg: #000000;
+  --menu-border: #ffffff;
+  --menu-color: #ffffff;
+  
+  --win-bg: #1c1c1c;
+  --win-border: #ffffff;
+  --win-shadow: none;
+  --win-title-color: #ffffff;
+  --win-body-bg: #000000;
+  
+  --display-bg: #000000;
+  --display-border: #ffffff;
+  --display-text: #ffffff;
+  --display-text-dim: rgba(255, 255, 255, 0.1);
+  
+  --accent: #ffffff;
+  --accent-glow: rgba(255, 255, 255, 0.4);
+  --btn-bg: #000000;
+  --btn-hover: #333333;
+  --btn-active: #ffffff;
+  --text-main: #ffffff;
+  --text-secondary: #888888;
+  
+  --slider-track: #000000;
+  --slider-thumb: #ffffff;
+  --slider-thumb-shadow: none;
+  --window-blur: 0px;
+}
+
+/* 14. Gotta Catch 'Em All (Pokémon) */
+#desktop.skin-pokemon {
+  --desktop-bg: linear-gradient(135deg, #3b4cca 0%, #ffde00 100%);
+  --menu-bg: rgba(227, 53, 13, 0.95);
+  --menu-border: rgba(0, 0, 0, 0.2);
+  --menu-color: #ffffff;
+  
+  --win-bg: rgba(255, 255, 255, 0.96);
+  --win-border: #3b4cca;
+  --win-shadow: 0 10px 30px rgba(59, 76, 202, 0.4);
+  --win-title-color: #3b4cca;
+  --win-body-bg: rgba(240, 240, 240, 0.9);
+  
+  --display-bg: #000000;
+  --display-border: #3b4cca;
+  --display-text: #ffde00;
+  --display-text-dim: rgba(255, 222, 0, 0.15);
+  
+  --accent: #ffde00;
+  --accent-glow: rgba(255, 222, 0, 0.5);
+  --btn-bg: #3b4cca;
+  --btn-hover: #5068e8;
+  --btn-active: #222f98;
+  --text-main: #3b4cca;
+  --text-secondary: #ffde00;
+  
+  --slider-track: #e3350d;
+  --slider-thumb: #ffde00;
+  --slider-thumb-shadow: 0 0 6px #ffde00;
+  --window-blur: 0px;
+}
+
+/* 15. Sydney Sweeney Chic */
+#desktop.skin-sweeney {
+  --desktop-bg: linear-gradient(135deg, #fcd5ce 0%, #f8edeb 50%, #d8e2dc 100%);
+  --menu-bg: rgba(252, 213, 206, 0.75);
+  --menu-border: rgba(216, 226, 220, 0.5);
+  --menu-color: #6d5959;
+  
+  --win-bg: rgba(255, 255, 255, 0.72);
+  --win-border: rgba(255, 180, 162, 0.45);
+  --win-shadow: 0 15px 40px rgba(109, 89, 89, 0.15);
+  --win-title-color: #6d5959;
+  --win-body-bg: rgba(255, 245, 243, 0.45);
+  
+  --display-bg: rgba(255, 255, 255, 0.85);
+  --display-border: rgba(255, 180, 162, 0.25);
+  --display-text: #e5989b;
+  --display-text-dim: rgba(229, 152, 155, 0.2);
+  
+  --accent: #e5989b;
+  --accent-glow: rgba(229, 152, 155, 0.4);
+  --btn-bg: rgba(255, 180, 162, 0.35);
+  --btn-hover: rgba(255, 180, 162, 0.55);
+  --btn-active: rgba(229, 152, 155, 0.65);
+  --text-main: #6d5959;
+  --text-secondary: #b5a0a0;
+  
+  --slider-track: rgba(255, 180, 162, 0.35);
+  --slider-thumb: #ffb4a2;
+  --slider-thumb-shadow: 0 2px 6px rgba(109, 89, 89, 0.15);
+  --window-blur: 25px;
+}
+
+/* ==========================================================================
+   Base Elements & Layout
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-main);
+  overflow: hidden;
+}
+
+#desktop {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: var(--desktop-bg);
+  background-size: cover;
+  background-position: center;
+  transition: background 0.5s ease;
+}
+
+/* ==========================================================================
+   macOS Menu Bar
+   ========================================================================== */
+
+#menu-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background: var(--menu-bg);
+  border-bottom: 1px solid var(--menu-border);
+  backdrop-filter: blur(15px);
+  z-index: 9999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--menu-color);
+  transition: all 0.3s ease;
+  -webkit-app-region: drag;
+}
+
+.menu-left, .menu-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.apple-logo, .menu-item, .status-icon, #system-time, .dropdown-content {
+  -webkit-app-region: no-drag;
+}
+
+.apple-logo {
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.apple-logo:hover {
+  opacity: 0.8;
+}
+
+.menu-item {
+  position: relative;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.highlight-synth {
+  color: #ff9500;
+  font-weight: 700;
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+  0% { opacity: 0.9; }
+  50% { opacity: 0.6; }
+  100% { opacity: 0.9; }
+}
+
+/* Dropdown Menu CSS */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 23px;
+  left: 0;
+  background: var(--win-bg);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--win-border);
+  box-shadow: var(--win-shadow);
+  border-radius: 6px;
+  min-width: 180px;
+  padding: 5px 0;
+  z-index: 10000;
+}
+
+.dropdown.open .dropdown-content {
+  display: block;
+}
+
+.dropdown-content a {
+  color: var(--text-main);
+  padding: 6px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.dropdown-content a:hover {
+  background-color: var(--accent);
+  color: #ffffff !important;
+}
+
+.dropdown-content a.active {
+  font-weight: 600;
+}
+
+.dropdown-content hr {
+  border: none;
+  border-top: 1px solid var(--win-border);
+  margin: 4px 0;
+}
+
+.status-icon {
+  display: flex;
+  align-items: center;
+  opacity: 0.8;
+}
+
+#system-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Workspace Area
+   ========================================================================== */
+
+#workspace {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 25px);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Modular Window Base Styles
+   ========================================================================== */
+
+.window {
+  position: absolute;
+  background: var(--win-bg);
+  border: 1px solid var(--win-border);
+  box-shadow: var(--win-shadow);
+  border-radius: 10px;
+  backdrop-filter: blur(var(--window-blur));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+/* Classic & Cyberpunk skins remove border-radius and blur */
+#desktop.skin-classic .window {
+  border-radius: 0;
+  border: 2px solid var(--win-border);
+  backdrop-filter: none;
+}
+#desktop.skin-cyberpunk .window {
+  border-radius: 4px;
+  backdrop-filter: none;
+}
+
+/* Active window state (focused) */
+.active-window {
+  z-index: 100;
+  opacity: 1;
+}
+
+.window:not(.active-window) {
+  opacity: 0.85;
+}
+
+/* Window Header / Title Bar */
+.window-header {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--win-border);
+  padding: 0 10px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#desktop.skin-classic .window-header {
+  background: linear-gradient(90deg, #080848, #0080c0);
+  border-bottom: none;
+  height: 20px;
+  padding: 0 4px;
+}
+
+#desktop.skin-cyberpunk .window-header {
+  background: linear-gradient(90deg, #110022, #330055);
+  border-bottom: 1px solid var(--win-border);
+  height: 22px;
+}
+
+/* Title text */
+.window-title {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--win-title-color);
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+#desktop.skin-classic .window-title {
+  font-family: var(--font-mono);
+  font-weight: bold;
+  text-align: left;
+  position: relative;
+  left: 5px;
+  font-size: 11px;
+}
+
+#desktop.skin-cyberpunk .window-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* macOS Window Traffic Lights */
+.mac-buttons {
+  display: flex;
+  gap: 8px;
+  z-index: 15;
+}
+
+.mac-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #aeaeae;
+}
+
+/* Dot hover effects */
+.window-header:hover .mac-btn.close::after,
+.window-header:hover .mac-btn.minimize::after,
+.window-header:hover .mac-btn.expand::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.mac-btn.close { background-color: #ff5f56; }
+.mac-btn.minimize { background-color: #ffbd2e; }
+.mac-btn.expand { background-color: #27c93f; }
+
+/* In classic skin, window buttons look retro */
+#desktop.skin-classic .mac-buttons {
+  position: absolute;
+  right: 4px;
+  gap: 2px;
+}
+
+#desktop.skin-classic .mac-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background-color: #3d3e42;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: bold;
+}
+#desktop.skin-classic .mac-btn::after { display: none !important; }
+#desktop.skin-classic .mac-btn.close::before { content: 'x'; line-height: 8px; }
+#desktop.skin-classic .mac-btn.minimize::before { content: '_'; line-height: 4px; }
+#desktop.skin-classic .mac-btn.expand::before { content: 'o'; line-height: 8px; }
+
+/* Cyberpunk buttons */
+#desktop.skin-cyberpunk .mac-btn {
+  border-radius: 2px;
+  border: 1px solid var(--win-border);
+}
+
+/* Drag Handle Cover */
+.window-drag-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  z-index: 5;
+}
+.window-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Window Body */
+.window-body {
+  padding: 12px;
+  background: var(--win-body-bg);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+#desktop.skin-classic .window-body {
+  padding: 8px;
+  background: #1c1c1f;
+}
+
+/* Minimized / Collapsed states */
+.window.minimized {
+  height: 28px !important;
+}
+#desktop.skin-classic .window.minimized {
+  height: 20px !important;
+}
+#desktop.skin-cyberpunk .window.minimized {
+  height: 22px !important;
+}
+
+.window.minimized .window-body {
+  display: none !important;
+}
+
+/* ==========================================================================
+   WINDOW 1: PLAYER WINDOW CUSTOM WORK
+   ========================================================================== */
+
+#player-window {
+  width: 340px;
+  height: 260px;
+}
+
+/* Display Panel */
+.display-panel {
+  background: var(--display-bg);
+  border: 1px solid var(--display-border);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#desktop.skin-classic .display-panel {
+  border-radius: 0;
+  border: 2px inset #555555;
+  background: #000000;
+  color: #00ff00;
+}
+
+.display-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 22px;
+}
+
+.display-track-info {
+  width: 65%;
+  overflow: hidden;
+  position: relative;
+  white-space: nowrap;
+}
+
+.track-scroller {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scroll-text 15s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes scroll-text {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+.track-title {
+  color: var(--display-text);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.display-time {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.time-mode {
+  font-size: 7px;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+.time-mode:hover {
+  color: var(--text-main);
+}
+
+.time-counter {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--display-text);
+  letter-spacing: 1px;
+  text-shadow: 0 0 6px var(--display-text-dim);
+}
+
+/* Visualizer Container */
+.visualizer-container {
+  height: 42px;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#visualizer-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.display-badges {
+  position: absolute;
+  bottom: 2px;
+  right: 5px;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.badge {
+  font-size: 7.5px;
+  color: rgba(255, 255, 255, 0.15);
+  font-weight: bold;
+}
+
+.badge.active {
+  color: var(--display-text);
+  text-shadow: 0 0 3px var(--display-text-dim);
+}
+
+/* ==========================================================================
+   Sliders & Handles Styling
+   ========================================================================== */
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.slider-label {
+  font-size: 8px;
+  font-weight: bold;
+  color: var(--text-secondary);
+  width: 32px;
+  letter-spacing: 0.5px;
+}
+
+/* Standard HTML Range Sliders custom look */
+.winamp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex-grow: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--slider-track);
+  outline: none;
+  transition: opacity .2s;
+  position: relative;
+}
+
+.winamp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--slider-thumb);
+  box-shadow: var(--slider-thumb-shadow);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.1s ease;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.winamp-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: var(--accent);
+}
+
+.winamp-slider::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+  background: var(--accent);
+}
+
+/* Classic slider style overrides */
+#desktop.skin-classic .winamp-slider {
+  border-radius: 0;
+  height: 10px;
+  background: #111111;
+  border: 1px solid #444444;
+}
+#desktop.skin-classic .winamp-slider::-webkit-slider-thumb {
+  border-radius: 0;
+  width: 10px;
+  height: 12px;
+  background: #ff5500;
+  border: 1px solid #000;
+  box-shadow: none;
+}
+#desktop.skin-classic .winamp-slider::-webkit-slider-thumb:hover {
+  transform: none;
+}
+
+/* Seek Slider Row */
+.seek-slider-container {
+  margin-bottom: 12px;
+}
+
+.seek-slider {
+  height: 6px;
+}
+
+/* Volume/Balance Controls Row */
+.controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.volume-container, .balance-container {
+  width: 38%;
+  margin-bottom: 0;
+}
+
+.toggle-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.toggle-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--win-border);
+  color: var(--text-main);
+  font-size: 9px;
+  font-weight: bold;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.toggle-btn:hover {
+  background: var(--btn-hover);
+}
+
+.toggle-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+#desktop.skin-classic .toggle-btn {
+  border-radius: 0;
+  background: #3d3e42;
+  border: 1px solid #777777;
+}
+#desktop.skin-classic .toggle-btn.active {
+  background: #00e1ff;
+  color: #000;
+  border-color: #00e1ff;
+  box-shadow: none;
+}
+
+/* Playback Control Grid */
+.playback-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.control-btn {
+  flex-grow: 1;
+  height: 36px;
+  background: var(--btn-bg);
+  border: 1px solid var(--win-border);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-main);
+}
+
+.control-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  transition: transform 0.1s ease;
+}
+
+.control-btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.control-btn:active {
+  background: var(--btn-active);
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+#desktop.skin-classic .control-btn {
+  border-radius: 3px;
+  height: 24px;
+  border: 1px solid #777;
+  background: linear-gradient(180deg, #5c5d62, #3d3e42);
+}
+#desktop.skin-classic .control-btn svg {
+  width: 10px;
+  height: 10px;
+}
+#desktop.skin-classic .control-btn:hover {
+  transform: none;
+  background: #5c5d62;
+  box-shadow: none;
+}
+
+/* Options / Settings Row */
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--win-border);
+  padding-top: 10px;
+  font-size: 8px;
+  font-weight: bold;
+  color: var(--text-secondary);
+}
+
+.option-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.option-toggle:hover {
+  color: var(--text-main);
+}
+
+.indicator-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--slider-track);
+  display: inline-block;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.option-toggle.active .indicator-dot {
+  background: #34c759;
+  box-shadow: 0 0 6px rgba(52, 199, 89, 0.8);
+}
+
+#desktop.skin-classic .option-toggle.active .indicator-dot {
+  background: #00ff00;
+  box-shadow: none;
+}
+
+.visualizer-selector {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  cursor: pointer;
+  background: var(--btn-bg);
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.visualizer-selector:hover {
+  background: var(--btn-hover);
+  color: var(--text-main);
+}
+
+.vis-indicator {
+  opacity: 0.6;
+}
+
+.vis-style-name {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   WINDOW 2: EQUALIZER WINDOW STYLING
+   ========================================================================== */
+
+#eq-window {
+  width: 340px;
+  height: 240px;
+}
+
+.eq-controls-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.eq-switches {
+  display: flex;
+  gap: 4px;
+}
+
+.eq-toggle-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--win-border);
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.eq-toggle-btn.active {
+  background: #34c759;
+  color: #ffffff;
+  border-color: #34c759;
+  box-shadow: 0 0 8px rgba(52, 199, 89, 0.4);
+}
+
+#desktop.skin-classic .eq-toggle-btn.active {
+  background: #00ff00;
+  color: #000;
+  border-color: #00ff00;
+  box-shadow: none;
+}
+
+.eq-presets-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.presets-label {
+  font-size: 8px;
+  font-weight: bold;
+  color: var(--text-secondary);
+}
+
+.presets-dropdown {
+  background: var(--btn-bg);
+  border: 1px solid var(--win-border);
+  color: var(--text-main);
+  font-size: 9px;
+  font-weight: bold;
+  padding: 3px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+.presets-dropdown option {
+  background: #1c1c1e;
+  color: #ffffff;
+}
+
+/* Sliders Grid */
+.eq-sliders-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 140px;
+  padding: 4px 0;
+}
+
+.eq-slider-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 8%;
+}
+
+.eq-slider-container.preamp {
+  width: 12%;
+}
+
+.eq-slider-db {
+  font-size: 7.5px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  margin-bottom: 6px;
+  height: 10px;
+}
+
+.eq-slider-wrapper {
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+/* Vertical Input Sliders Styling */
+.eq-slider {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  -webkit-appearance: slider-vertical;
+  appearance: slider-vertical;
+  width: 6px;
+  height: 100px;
+  cursor: pointer;
+}
+
+.eq-slider-hz {
+  font-size: 6.5px;
+  font-weight: bold;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.eq-divider {
+  width: 1px;
+  background: var(--win-border);
+  margin: 0 4px;
+  align-self: stretch;
+}
+
+/* ==========================================================================
+   WINDOW 3: PLAYLIST EDITOR WINDOW STYLING
+   ========================================================================== */
+
+#playlist-window {
+  width: 320px;
+  height: 380px;
+}
+
+/* Playlist Search */
+.playlist-search-container {
+  position: relative;
+  margin-bottom: 8px;
+  display: flex;
+}
+
+.playlist-search-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--win-border);
+  border-radius: 6px;
+  padding: 6px 26px 6px 10px;
+  color: var(--text-main);
+  font-size: 11px;
+  font-family: var(--font-main);
+  outline: none;
+  transition: all 0.2s ease;
+}
+.playlist-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+}
+.search-clear:hover {
+  color: var(--text-main);
+}
+
+/* Playlist Queue Scrollable area */
+.playlist-list-container {
+  flex-grow: 1;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--win-border);
+  border-radius: 6px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding: 4px;
+}
+
+#desktop.skin-classic .playlist-list-container {
+  border-radius: 0;
+  background: #000;
+  border: 2px inset #555;
+}
+
+.playlist-items-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.playlist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: background 0.1s ease;
+}
+
+.playlist-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.playlist-item.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.playlist-item.active .playlist-item-num,
+.playlist-item.active .playlist-item-dur {
+  color: rgba(255,255,255,0.7);
+}
+
+.playlist-item-left {
+  display: flex;
+  gap: 8px;
+  width: 80%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-item-num {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.playlist-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-item-dur {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+/* Scrollbar customization */
+.scrollable-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollable-area::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.scrollable-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.scrollable-area::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Playlist Footer / Actions */
+.playlist-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--win-border);
+  padding-top: 8px;
+}
+
+.playlist-actions-left {
+  display: flex;
+  gap: 4px;
+}
+
+.playlist-action-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--win-border);
+  color: var(--text-main);
+  font-size: 8px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+.playlist-action-btn:hover {
+  background: var(--btn-hover);
+}
+.playlist-action-btn:active {
+  background: var(--btn-active);
+}
+
+#desktop.skin-classic .playlist-action-btn {
+  border-radius: 0;
+  background: #3d3e42;
+  border: 1px solid #777;
+}
+
+.playlist-actions-right {
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   macOS Dialog / About Box Custom Look
+   ========================================================================== */
+
+.mac-dialog {
+  margin: auto;
+  border: 1px solid var(--win-border);
+  border-radius: 12px;
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(35px);
+  color: #ffffff;
+  padding: 0;
+  width: 380px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  outline: none;
+}
+
+.mac-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.dialog-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #aeaeae;
+}
+
+.dialog-close-btn {
+  background: none;
+  border: none;
+  color: #aeaeae;
+  font-size: 20px;
+  cursor: pointer;
+}
+.dialog-close-btn:hover {
+  color: #ffffff;
+}
+
+.dialog-body {
+  padding: 20px;
+  text-align: center;
+}
+
+.dialog-icon-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Custom CSS Winamp Icon */
+.winamp-app-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1d1d1f, #000000);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.lightning-bolt {
+  font-size: 32px;
+  color: #ffcc00;
+  text-shadow: 0 0 10px rgba(255, 204, 0, 0.8);
+  animation: bolt-flicker 3s infinite;
+}
+
+@keyframes bolt-flicker {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  45% { opacity: 0.9; }
+  50% { opacity: 0.2; transform: scale(0.95); }
+  51% { opacity: 1; transform: scale(1.05); }
+  55% { opacity: 1; }
+}
+
+.dialog-body h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.dialog-body h3 span {
+  color: #ff9500;
+}
+
+.dialog-body p {
+  font-size: 11.5px;
+  color: #aeaeae;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.features-list-box {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  padding: 10px 15px;
+  text-align: left;
+  margin-bottom: 15px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.features-list-box h4 {
+  font-size: 10.5px;
+  color: #ffffff;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.features-list-box ul {
+  font-size: 10.5px;
+  color: #d1d1d6;
+  list-style: none;
+}
+.features-list-box li {
+  margin-bottom: 4px;
+}
+
+.credits-text {
+  font-size: 9px !important;
+  color: rgba(255,255,255,0.4) !important;
+}
+
+.dialog-ok-btn {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 6px 24px;
+  font-weight: 600;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  min-width: 80px;
+}
+.dialog-ok-btn:hover {
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Mobile Bottom Tab Bar & Responsive Styling
+   ========================================================================== */
+
+#mobile-tab-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Hide top menu bar items on small screens to save space */
+  #menu-bar .menu-item {
+    font-size: 12px;
+  }
+  #menu-bar .menu-item:not(.dropdown):not(:nth-child(2)) {
+    display: none;
+  }
+  
+  #mobile-tab-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: var(--win-bg);
+    border-top: 1px solid var(--win-border);
+    backdrop-filter: blur(25px);
+    justify-content: space-around;
+    align-items: center;
+    z-index: 9999;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .mobile-tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    gap: 4px;
+    font-family: var(--font-main);
+    font-size: 10px;
+    font-weight: 600;
+    width: 30%;
+    height: 100%;
+    cursor: pointer;
+    outline: none;
+    transition: color 0.2s ease;
+  }
+  
+  .mobile-tab-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    transition: transform 0.2s ease;
+  }
+  
+  .mobile-tab-btn.active {
+    color: var(--accent);
+  }
+  
+  .mobile-tab-btn.active svg {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 5px var(--accent-glow));
+  }
+  
+  /* Workspace adjustments */
+  #workspace {
+    height: calc(100% - 25px);
+  }
+  
+  /* Window overrides to make active window fill the screen */
+  .window {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: calc(100% - 65px) !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid var(--win-border) !important;
+    max-height: none !important;
+    backdrop-filter: none !important;
+  }
+  
+  .window:not(.active-window) {
+    display: none !important;
+  }
+  
+  /* Center window body contents */
+  .window-body {
+    justify-content: center;
+    align-items: center;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 15px;
+  }
+  
+  .window-header {
+    border-radius: 0 !important;
+    height: 32px !important;
+    cursor: default !important;
+  }
+  
+  /* Hide traffic lights since they don't apply to mobile views */
+  .mac-buttons {
+    display: none !important;
+  }
+  
+  /* Sliders styling stretches to full screen */
+  .seek-slider-container {
+    width: 100% !important;
+  }
+  
+  .controls-row {
+    width: 100% !important;
+  }
+  
+  .playback-controls {
+    width: 100% !important;
+    gap: 12px !important;
+  }
+  
+  .playback-controls .control-btn {
+    height: 48px !important;
+  }
+  
+  .playback-controls .control-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  
+  .options-row {
+    width: 100% !important;
+  }
+  
+  /* Equalizer adjustments */
+  #eq-window .eq-sliders-row {
+    width: 100% !important;
+    justify-content: space-around !important;
+    height: 160px !important;
+  }
+  
+  #eq-window .eq-slider-container {
+    width: 9% !important;
+  }
+  
+  #eq-window .eq-slider-container.preamp {
+    width: 12% !important;
+  }
+  
+  /* Playlist adjustments */
+  #playlist-window .playlist-list-container {
+    width: 100% !important;
+  }
+  
+  #playlist-window .playlist-footer {
+    width: 100% !important;
+  }
+}
+
