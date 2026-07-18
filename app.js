@@ -814,6 +814,9 @@ function renderPlaylistUI() {
     
     li.addEventListener('click', () => {
       selectTrack(index);
+      if (window.innerWidth <= 768 || 'ontouchstart' in window) {
+        playTrack();
+      }
     });
     
     li.addEventListener('dblclick', () => {
@@ -1048,8 +1051,10 @@ function handleFileSelection(files) {
   if (!files || files.length === 0) return;
   
   Array.from(files).forEach(file => {
-    // Only accept audio
-    if (!file.type.startsWith('audio/')) return;
+    // Accept if MIME type starts with audio/ OR if it has a common audio file extension (crucial for iOS file selector compatibility)
+    const isAudioType = file.type && file.type.startsWith('audio/');
+    const isAudioExtension = file.name.match(/\.(mp3|wav|ogg|m4a|aac|flac|webm)$/i);
+    if (!isAudioType && !isAudioExtension) return;
     
     const objectURL = URL.createObjectURL(file);
     const fileName = file.name.replace(/\.[^/.]+$/, ""); // Strip extension
@@ -1072,6 +1077,7 @@ function handleFileSelection(files) {
       renderPlaylistUI();
       updateQueueStats();
     });
+    tempAudio.load(); // Explicitly trigger load for iOS compatibility
     
     state.playlist.push(newTrack);
   });
@@ -1082,6 +1088,9 @@ function handleFileSelection(files) {
   // Select first added track if playing list was empty
   if (state.playlist.length === files.length) {
     selectTrack(0);
+    if (window.innerWidth <= 768 || 'ontouchstart' in window) {
+      playTrack();
+    }
   }
   
   // Flash playlist to show success
